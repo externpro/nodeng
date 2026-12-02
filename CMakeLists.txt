@@ -44,11 +44,11 @@ FetchContent_Declare(${fcName} URL ${url} URL_HASH SHA256=${sha})
 FetchContent_MakeAvailable(${fcName})
 string(TOLOWER ${fcName} fcName)
 set(pth ${FETCHCONTENT_BASE_DIR}/${fcName}-src)
-xpExternPackage(
-  EXE_PATH ${CMAKE_INSTALL_BINDIR}/node
+xpPrebuiltComponent(node TYPE executable LOCATION "${bin}node")
+xpExternPackage(EXE node
   BASE v0 XPDIFF "bin"
   WEB "https://nodejs.org/en/blog/release/v${ver}/"
-  DESC "node executable bundled as externpro devel package to build angular (ng) projects"
+  DESC "node executable bundled as xpro package to build angular (ng) projects"
   LICENSE "[MIT](https://raw.githubusercontent.com/nodejs/node/v${ver}/LICENSE 'MIT License')"
   )
 install(PROGRAMS ${pth}/${bin}node${CMAKE_EXECUTABLE_SUFFIX} DESTINATION ${CMAKE_INSTALL_BINDIR})
